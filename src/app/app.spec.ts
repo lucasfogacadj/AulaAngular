@@ -14,10 +14,14 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the page title and components', async () => {
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
     await fixture.whenStable();
+
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, AulaAngular');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Aplicacoes FrontEnd');
+    expect(compiled.querySelector('app-home')).toBeTruthy();
+    expect(compiled.querySelector('app-boas-vindas')).toBeTruthy();
   });
 });

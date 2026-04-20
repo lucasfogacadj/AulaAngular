@@ -13,10 +13,18 @@ describe('Home', () => {
 
     fixture = TestBed.createComponent(Home);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should render the title and description', () => {
+    const compiled = fixture.nativeElement as HTMLElement;
+
+    expect(compiled.querySelector('h2')?.textContent).toContain(component.titulo);
+    expect(compiled.querySelector('p')?.textContent).toContain(component.descricao);
   });
 });
